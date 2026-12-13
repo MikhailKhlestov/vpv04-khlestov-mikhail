@@ -13,7 +13,13 @@ soup = BeautifulSoup(r.text, "html.parser")
 
 # На главной странице РБК блок «Главное» лежит в элементах с классом news-line-title
 main_news = soup.find_all(class_="news-line-title")
-print(main_news[0])
+
+# Выводим заголовки новостей
+for i, item in enumerate(main_news, 1):
+  # Очищаем текст от лишних пробелов и переносов строк
+  title = " ".join(item.get_text().split())
+  print(f"{i}. {title}")
+
 
 
       
